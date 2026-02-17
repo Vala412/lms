@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Author View
+{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'lms_app/css/author_view.css' %}">
+{% endblock css %}
+
+{% block content %}
+
+<div class="search-container">
+
+    <!-- =========================
+         Multi Filter Form
+    ========================== -->
+    <form method="get">
+
+        <label>Search Books by Author / Year / Title:</label>
+
+        <!-- author name -->
+        <input type="text"
+               name="author"
+               placeholder="Enter Author Name"
+               value="{{ author_name|default:'' }}">
+
+        <!-- year greater than -->
+        <input type="number"
+               name="year"
+               placeholder="Year >= (e.g. 2022)"
+               value="{{ year|default:'' }}">
+
+        <!-- book title -->
+        <input type="text"
+               name="book_name"
+               placeholder="Enter Book Title"
+               value="{{ book_name|default:'' }}">
+
+        <button type="submit">Search</button>
+    </form>
+
+
+    <!-- =========================
+         Results Section
+    ========================== -->
+    <div class="result">
+
+        {% if author_name or year or book_name %}
+
+            {% if authors %}
+
+                {% for author in authors %}
+
+                    <h3>
+                        <a style="text-decoration:none;"
+                           href="{% url 'author_details' author.id %}">
+                           {{ author.name }}
+                        </a>
+                    </h3>
+
+                    <ul>
+
+                        <!-- show ONLY filtered books for this author -->
+                        {% for book in books %}
+                            {% if book.author.id == author.id %}
+                                <li>
+                                    <a style="text-decoration:none; color:black;"
+                                       href="{% url 'book_details' book.id %}">
+                                       {{ book.title }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% empty %}
+                            <li>No books found.</li>
+                        {% endfor %}
+
+                    </ul>
+
+                {% endfor %}
+
+            {% else %}
+                <p>No matching authors/books found.</p>
+            {% endif %}
+
+        {% else %}
+            <p>Enter at least one filter to search.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock content %}

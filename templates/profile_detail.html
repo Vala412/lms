@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Profile Details
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- =========================
+         Profile Header
+    ========================== -->
+    <h2>Author Profile</h2>
+
+    <hr>
+
+    <!-- =========================
+         Linked Author
+    ========================== -->
+    <p>
+        <strong>Author:</strong>
+        <a href="{% url 'author_details' profile.author.id %}">
+            {{ profile.author.name }}
+        </a>
+    </p>
+
+    <!-- =========================
+         Profile Fields
+    ========================== -->
+    <p>
+        <strong>Website:</strong>
+        {% if profile.website %}
+            <a href="{{ profile.website }}" target="_blank">
+                {{ profile.website }}
+            </a>
+        {% else %}
+            Not provided
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>City:</strong>
+        {{ profile.city|default:"Not specified" }}
+    </p>
+
+
+    <!-- =========================
+         Quick Author Summary
+    ========================== -->
+    <hr>
+    <h4>Author Summary</h4>
+
+    <p><strong>Email:</strong> {{ profile.author.email }}</p>
+    <p><strong>Birth Date:</strong> {{ profile.author.birth_date|default:"—" }}</p>
+
+
+    <!-- =========================
+         Books Shortcut
+    ========================== -->
+    <hr>
+    <h4>Books by Author</h4>
+
+    <ul>
+        {% for book in profile.author.books.all %}
+            <li>
+                <a href="{% url 'book_details' book.id %}">
+                    {{ book.title }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No books available.</li>
+        {% endfor %}
+    </ul>
+
+
+    <!-- =========================
+         Navigation
+    ========================== -->
+    <a href="{% url 'author_details' profile.author.id %}"
+       class="btn btn-primary mt-3">
+        View Author Page
+    </a>
+
+    <a href="{% url 'home' %}"
+       class="btn btn-secondary mt-3">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

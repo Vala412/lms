@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Author Details
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- =========================
+         Author Header
+    ========================== -->
+    <h2>{{ author.name }}</h2>
+
+    <hr>
+
+    <!-- =========================
+         Basic Info
+    ========================== -->
+    <p>
+        <strong>Email:</strong>
+        {{ author.email }}
+    </p>
+
+    <p>
+        <strong>Birth Date:</strong>
+        {{ author.birth_date|default:"Not available" }}
+    </p>
+
+    <p>
+        <strong>Bio:</strong><br>
+        {{ author.bio|default:"No bio provided." }}
+    </p>
+
+
+    <!-- =========================
+         Profile Info (OneToOne)
+    ========================== -->
+    {% if author.profile %}
+        <hr>
+        <h4>Profile</h4>
+
+        <p>
+            <strong>Website:</strong>
+            {{ author.profile.website|default:"—" }}
+        </p>
+
+        <p>
+            <strong>City:</strong>
+            {{ author.profile.city|default:"—" }}
+        </p>
+    {% endif %}
+
+
+    <!-- =========================
+         Books by Author
+    ========================== -->
+    <hr>
+    <h4>Books by this Author</h4>
+
+    <ul>
+        {% for book in author.books.all %}
+            <li>
+                <a href="{% url 'book_details' book.id %}">
+                    {{ book.title }}
+                </a>
+                ({{ book.published_date|date:"Y" }})
+            </li>
+        {% empty %}
+            <li>No books found.</li>
+        {% endfor %}
+    </ul>
+
+
+    <!-- =========================
+         Navigation
+    ========================== -->
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

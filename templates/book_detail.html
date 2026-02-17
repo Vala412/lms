@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Book Details
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- =========================
+         Book Header
+    ========================== -->
+    <h2>{{ book.title }}</h2>
+
+    <hr>
+
+    <!-- =========================
+         Book Information
+    ========================== -->
+    <p>
+        <strong>Author:</strong>
+        <a href="{% url 'author_details' book.author.id %}">
+            {{ book.author.name }}
+        </a>
+    </p>
+
+    <p>
+        <strong>Published Date:</strong>
+        {{ book.published_date }}
+    </p>
+
+    <p>
+        <strong>Language:</strong>
+        {{ book.language }}
+    </p>
+
+    <p>
+        <strong>Pages:</strong>
+        {{ book.pages|default:"N/A" }}
+    </p>
+
+    <!-- =========================
+         Genres
+    ========================== -->
+    <p>
+        <strong>Genres:</strong>
+
+        {% for genre in book.genres.all %}
+            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            No genres assigned
+        {% endfor %}
+    </p>
+
+    <!-- =========================
+         Navigation
+    ========================== -->
+    <a href="{% url 'home' %}" class="btn btn-secondary mt-3">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}
